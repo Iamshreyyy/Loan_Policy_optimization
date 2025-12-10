@@ -133,9 +133,7 @@ Here’s how expected reward works:
 
 So the expected reward of approving the loan is:
 
-**Expected Reward =  
- (1 − p_default) × (loan_amount × interest_rate)  
- − p_default × loan_amount**
+**Expected Reward = (1 − p_default) × (loan_amount × interest_rate) − p_default × loan_amount**
 
 The policy rule is:
 
