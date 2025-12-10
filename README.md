@@ -126,14 +126,12 @@ Offline RL becomes very simple:
 
 Here’s how expected reward works:
 
-- If the borrower repays → you earn:  
-  `loan_amount × interest_rate`
-- If the borrower defaults → you lose:  
-  `loan_amount`
+- If the borrower repays → you earn: `loan_amount × interest_rate`
+- If the borrower defaults → you lose:  `loan_amount`
 
 So the expected reward of approving the loan is:
 
-**Expected Reward = (1 − p_default) × (loan_amount × interest_rate) − p_default × loan_amount**
+**Expected Reward = (1 − p_default) × (loan_amount × interest_rate) − (p_default × loan_amount)**
 
 The policy rule is:
 
