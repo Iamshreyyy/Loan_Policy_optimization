@@ -1,43 +1,40 @@
 # 💼 Loan Policy Optimization — ML + Offline RL Project
 
-An end-to-end machine learning and offline reinforcement learning project built using  
-**LendingClub loan data (accepted_2007_to_2018.csv)** to learn an **approve/deny loan policy**  
-that maximizes **financial return**.
+This project explores how to improve loan approval decisions using a mix of  
+**supervised machine learning** and **offline reinforcement learning** on the  
+LendingClub dataset (`accepted_2007_to_2018.csv`).  
 
-This project follows all requirements from the official assignment brief. ✓
-
----
-
-## 🚀 Project Overview
-
-This project has two main goals:
-
-### **1️⃣ Predict Loan Default (Supervised Deep Learning Model)**
-- Build a PyTorch MLP classifier  
-- Predict probability of default  
-- Report **AUC** and **F1-score**  
-
-### **2️⃣ Learn a Profit-Optimizing Loan Approval Policy (Offline RL Style)**
-- Define RL environment: state, action, reward  
-- Compute expected profit for each loan  
-- Learn policy that maximizes expected financial reward  
-- Report **Estimated Policy Value**  
-
-A comparison is made between:
-- DL policy  
-- Behavior policy  
-- Offline RL value policy  
-- Approve-all & deny-all baselines  
+The main idea:  
+> Instead of just predicting whether someone will default, can we learn a policy  
+> that **maximizes financial profit** when approving or denying loans?
 
 ---
 
-## 📁 Folder Structure
+## 🚀 Project Summary
+
+This project implements two different decision strategies:
+
+### **1️⃣ Supervised Deep Learning (PyTorch MLP)**
+- Predicts the probability of default  
+- Evaluated using **AUC** and **F1-score**
+
+### **2️⃣ Offline RL–style Value Policy**
+- Uses expected financial reward for each applicant  
+- Approves only when **expected profit > expected loss**  
+- Evaluated using **Estimated Policy Value** (profit per applicant)
+
+This gives a realistic comparison between **classification accuracy** vs **profitability** —  
+and shows why businesses care more about *value* than pure predictions.
+
+---
+
+## 📁 Project Structure
 
 ```
 loan-policy-optimization/
 ├── data/
 │   └── accepted_2007_to_2018.csv
-├── data/processed/
+├── data/processed/               # created by preprocessing
 │   ├── train.pkl
 │   ├── val.pkl
 │   ├── test.pkl
@@ -60,144 +57,139 @@ loan-policy-optimization/
 
 ---
 
-## ⚙️ Installation
+## ⚙️ Setup Instructions
 
+### Create virtual environment & install dependencies
 ```bash
 python -m venv venv
-venv\Scripts\activate     # Windows
+venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
 ---
 
-## 🧹 Preprocessing
+## 🧹 Step 1 — Data Preprocessing
 
 ```bash
 python src/preprocess.py --input data/accepted_2007_to_2018.csv --out_dir data/processed
 ```
 
-This:
-- Cleans dataset  
-- Encodes categorical variables  
-- Scales numeric values  
-- Creates train/val/test splits  
+This script:
+- Cleans raw dataset  
+- Handles missing values  
+- Encodes categorical features  
+- Scales numerical features  
+- Produces train/val/test splits  
 
 ---
 
-## 🤖 Train Deep Learning Model (DL Classifier)
+## 🤖 Step 2 — Train Deep Learning Model (Default Prediction)
 
 ```bash
 python src/train_dl.py --data_dir data/processed --out_dir results
 ```
 
 Outputs:
-- `mlp.pth` (saved model)
-- `dl_metrics.json` (AUC, F1, confusion matrix)
+- `mlp.pth` — trained PyTorch model  
+- `dl_metrics.json` — includes AUC, F1, confusion matrix  
 
-Example results:
-
+### **Latest Results**
 | Metric | Value |
 |-------|-------|
-| **AUC** | 0.7208 |
-| **F1-score** | 0.1437 |
+| **AUC** | 0.72 |
+| **F1-score** | 0.14 |
+
+AUC is good; F1 is low due to imbalance — expected on LendingClub data.
 
 ---
 
-## 🧠 Train Offline RL-Style Value Policy
+## 🧠 Step 3 — Train Offline RL-Style Value Policy
 
 ```bash
 python src/train_rl.py --data_dir data/processed --out_dir results
 ```
 
 This script:
-- Builds offline dataset  
-- Trains a *behavior policy* using RandomForest  
-- Trains a *value policy* using expected reward optimization  
-- Evaluates policies  
+- Creates a behavior policy  
+- Computes expected reward for each applicant  
+- Learns the **value-optimal** approve/deny rule  
 - Saves `rl_metrics.json`
 
 ---
 
-## 📊 Example RL Results (Actual Output)
+## 📊 Key RL Results (Profitability)
 
-| Policy | Accept Rate | Avg Reward / Applicant | Profitability |
-|--------|-------------|------------------------|---------------|
-| Approve All | 100% | **-1645.13** | ❌ Loss |
-| Deny All | 0% | **0** | ⚪ Neutral |
-| DL Policy | 97% | **-1401.36** | ❌ Loss |
-| Behavior Policy | 97.5% | **-1445.36** | ❌ Loss |
-| **Value Policy (Offline RL)** | **16.7%** | **+37.54** | ✅ **Profit** |
+| Policy | Accept Rate | Avg Reward / Applicant | Verdict |
+|--------|-------------|------------------------|---------|
+| Approve All | 100% | **-1645.13** | ❌ Huge losses |
+| Deny All | 0% | **0.0** | ⚪ Baseline |
+| DL Policy (0.5 threshold) | 97% | **-1401.36** | ❌ Not profitable |
+| Behavior Policy | 97.5% | **-1445.36** | ❌ Not profitable |
+| **Value Policy (RL-style)** | **16.7%** | **+37.54** | ✅ **Profitable** |
 
-The RL-style value policy is the **only profitable strategy**.
+**Insight:**  
+Optimizing “profit” (RL value policy) is far better than optimizing “accuracy” (DL classifier).
 
 ---
 
-## 🔍 Compare Policies (DL vs RL vs Behavior)
+## 🔍 Step 4 — Compare Policies (Very Useful for Report)
 
 ```bash
 python src/compare_policies.py --data_dir data/processed --results_dir results --out_csv results/comparison_examples.csv
 ```
 
 This generates:
-- A CSV file of **cases where policies disagree**
-- Summary statistics such as:
+- `comparison_examples.csv` — rows where DL and RL disagree  
+- Summary of:
   - accept rates  
-  - average reward per approved loan  
-  - profit per applicant  
+  - avg reward per approved loan  
+  - avg reward per applicant  
 
-Useful for discussion in **Task 4 (Analysis)**.
-
----
-
-## 🧠 Why Offline RL Works Here
-
-Since loan approval is a **single-step decision**, offline RL reduces to selecting the action:
-
-\[
-a^*(s) = \arg\max \{ 0,\; E[\text{reward}|\text{approve}] \}
-\]
-
-Expected reward follows:
-
-\[
-E[R] = (1 - p_{default})(loan\_amnt \cdot int\_rate) - p_{default}(loan\_amnt)
-\]
-
-The RL value-policy approves only when this value is **positive**, resulting in **profitable decisions**.
+Great for writing Task 4 analysis.
 
 ---
 
-## 📄 Final Report Checklist
+## 🧠 How the Value Policy Works (Human Explanation)
 
-Include:
+1. Predict probability of default: `p_default`  
+2. Compute **expected reward**:
 
-- ✔ EDA summary  
-- ✔ Feature selection reasoning  
-- ✔ DL results (AUC, F1)  
-- ✔ RL results (Estimated Policy Value)  
-- ✔ Policy comparison with examples  
-- ✔ Discussion: why RL is more aligned with business profit  
-- ✔ Future improvements & limitations  
+   ```
+   E[R] = (1 - p_default)*(loan_amnt * int_rate) - p_default*(loan_amnt)
+   ```
 
----
+3. Approve the loan **only if** expected reward > 0  
+4. Deny otherwise  
 
-## 📝 Requirements
-
-Stored in `requirements.txt`.  
-
-If you see gym warnings:
-
-```bash
-pip install gymnasium
-```
+This is the mathematically correct RL solution for a one-step decision problem.
 
 ---
 
-## 🙌 Author
+## 🗓 Project Timeline
+
+- **Dec 8, 2025** — Dataset exploration, preprocessing pipeline  
+- **Dec 9, 2025** — Deep learning model training, evaluation  
+- **Dec 10, 2025** — Value-based offline RL policy + analysis and report  
+
+---
+
+## 📄 Deliverables for the Assignment
+
+- ✔ Supervised DL model (+ AUC & F1)  
+- ✔ Offline RL environment & reward definition  
+- ✔ Learned approval policy (value-based)  
+- ✔ Estimated Policy Value  
+- ✔ Policy comparison + examples  
+- ✔ README + clean repo  
+- ✔ Final report (PDF)
+
+---
+
+## 👨‍💻 Author
+
+Feel free to connect or open issues if you'd like to discuss improvements or ideas.
 
 **Your Name**  
-Feel free to open issues or reach out for clarifications.
+Email: `your-email@example.com`
 
 ---
-
-### ⭐ If you found this useful, don’t forget to ⭐ the repository!
