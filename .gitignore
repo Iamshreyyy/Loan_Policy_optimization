@@ -1,0 +1,32 @@
+@"
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pdb
+*.tmp
+
+# Virtual environment
+venv/
+ENV/
+env/
+
+# VSCode settings
+.vscode/
+
+# Data files
+data/processed/
+data/*.csv
+
+# Results and models
+results/*.pth
+results/*.joblib
+results/*.npy
+results/*.csv
+results/*.json
+
+# OS files
+.DS_Store
+Thumbs.db
+"@ | Out-File -Encoding UTF8 .gitignore
