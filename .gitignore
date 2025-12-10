@@ -23,8 +23,6 @@ data/*.csv
 results/*.pth
 results/*.joblib
 results/*.npy
-results/*.csv
-results/*.json
 
 # OS files
 .DS_Store
