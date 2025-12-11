@@ -1,4 +1,4 @@
-# 💼 Loan Policy Optimization — ML + Offline RL Project
+#  Loan Policy Optimization — ML + Offline RL Project
 
 This project explores how to improve loan approval decisions using a mix of  
 **supervised machine learning** and **offline reinforcement learning** on the  
