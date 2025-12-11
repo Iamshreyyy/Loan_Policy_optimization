@@ -10,7 +10,7 @@ The goal is simple:
 
 ---
 
-## 🚀 Project Summary
+##  Project Summary
 
 This project implements two decision strategies:
 
@@ -28,7 +28,7 @@ and shows why businesses often prefer value-based decision-making.
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 loan-policy-optimization/
@@ -57,7 +57,7 @@ loan-policy-optimization/
 
 ---
 
-## ⚙️ Setup Instructions
+##  Setup Instructions
 
 ```bash
 python -m venv venv
@@ -67,7 +67,7 @@ pip install -r requirements.txt
 
 ---
 
-## 🧹 Step 1 — Preprocess the Dataset
+##  Step 1 — Preprocess the Dataset
 
 ```bash
 python src/preprocess.py --input data/accepted_2007_to_2018.csv --out_dir data/processed
@@ -81,7 +81,7 @@ This script:
 
 ---
 
-## 🤖 Step 2 — Train the Deep Learning Model
+## Step 2 — Train the Deep Learning Model
 
 ```bash
 python src/train_dl.py --data_dir data/processed --out_dir results
@@ -101,7 +101,7 @@ AUC is decent; F1 is low due to heavy class imbalance (expected on this dataset)
 
 ---
 
-## 🧠 Step 3 — Offline RL: Learn a Value-Based Approval Policy
+##  Step 3 — Offline RL: Learn a Value-Based Approval Policy
 
 ```bash
 python src/train_rl.py --data_dir data/processed --out_dir results
@@ -116,13 +116,13 @@ This script:
 
 ---
 
-## 🧠 Why Offline RL Works Here (Clean Explanation)
+##  Why Offline RL Works Here (Clean Explanation)
 
 Loan approval is a **one-step decision** — you approve or deny once, and the outcome  
 (repays or defaults) happens later. Because there is no sequence of actions or states,  
 Offline RL becomes very simple:
 
-### 👉 The optimal action is the one with the **higher expected profit**.
+### The optimal action is the one with the **higher expected profit**.
 
 Here’s how expected reward works:
 
@@ -142,7 +142,7 @@ This aligns decisions directly with **financial value**, not prediction accuracy
 
 ---
 
-## 📊 Key RL Results (Profit Comparison)
+##  Key RL Results (Profit Comparison)
 
 | Policy | Accept Rate | Avg Reward / Applicant | Profitability |
 |--------|-------------|------------------------|----------------|
@@ -152,13 +152,13 @@ This aligns decisions directly with **financial value**, not prediction accuracy
 | Behavior Policy | 97.5% | **-1445.36** | ❌ Loss |
 | **Value Policy (Offline RL)** | **16.7%** | **+37.54** | ✅ **Profitable** |
 
-### 💡 Insight:
+###  Insight:
 The RL-style value policy is the **only** strategy that makes money.  
 This shows why decision-making should be based on **expected financial reward**, not only classification accuracy.
 
 ---
 
-## 🔍 Step 4 — Compare Policies (DL vs RL vs Behavior)
+##  Step 4 — Compare Policies (DL vs RL vs Behavior)
 
 ```bash
 python src/compare_policies.py --data_dir data/processed --results_dir results --out_csv results/comparison_examples.csv
@@ -174,7 +174,7 @@ Perfect for Task 4 in your final report.
 
 ---
 
-## 🗓 Project Timeline
+##  Project Timeline
 
 - **Dec 8, 2025** → EDA, feature engineering, preprocessing  
 - **Dec 9, 2025** → Trained supervised MLP, evaluated AUC & F1  
@@ -182,23 +182,6 @@ Perfect for Task 4 in your final report.
 
 ---
 
-## 📄 Assignment Deliverables Completed
-
-- ✔ EDA and preprocessing  
-- ✔ Supervised DL model (AUC/F1 reported)  
-- ✔ Offline RL environment and reward definition  
-- ✔ Learned RL-style approval policy  
-- ✔ Estimated Policy Value (required metric)  
-- ✔ Policy comparison with real examples  
-- ✔ README + clean GitHub repo  
-- ✔ Final report (PDF)  
-
 ---
-
-## 👨‍💻 Author
-
-If you’d like to discuss improvements or ideas, feel free to open an issue.  
-**Your Name**  
-Email: `your-email@example.com`
 
 ---

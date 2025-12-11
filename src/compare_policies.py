@@ -54,29 +54,25 @@ if __name__ == '__main__':
     val = load_split(os.path.join(args.data_dir,'val.pkl'))
     test = load_split(os.path.join(args.data_dir,'test.pkl'))
 
-    # load all arrays saved by train_rl.py
     loan_amnts = np.load(os.path.join(args.results_dir,'loan_amnts.npy'))
     int_rates = np.load(os.path.join(args.results_dir,'int_rates.npy'))
     y_all = np.load(os.path.join(args.results_dir,'y_all.npy'))
     behavior_actions = np.load(os.path.join(args.results_dir,'behavior_actions.npy')).reshape(-1)
     value_actions = np.load(os.path.join(args.results_dir,'value_actions.npy')).reshape(-1)
 
-    # Load DL model and test features
+
     model_path = os.path.join(args.results_dir,'mlp.pth')
     if not os.path.exists(model_path):
         model_path = os.path.join(args.results_dir,'mlp.pth')
     test_split = load_split(os.path.join(args.data_dir,'test.pkl'))
     X_test_df = test_split['X']
     X_test_arr = to_numeric_array(X_test_df)
-    # We need to compute DL predicted prob on the test portion only.
-    # Recall earlier we stacked train+val+test into "all" arrays; find indices:
     n_train = load_split(os.path.join(args.data_dir,'train.pkl'))['X'].shape[0]
     n_val = load_split(os.path.join(args.data_dir,'val.pkl'))['X'].shape[0]
     n_test = X_test_arr.shape[0]
     start_idx = n_train + n_val
     end_idx = start_idx + n_test
-
-    # Load model architecture and weights
+    
     n_features = X_test_arr.shape[1]
     model = MLP(n_features)
     model.load_state_dict(torch.load(model_path, map_location='cpu'))
