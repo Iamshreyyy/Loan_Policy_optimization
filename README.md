@@ -2,7 +2,7 @@
 
 This project explores how to improve loan approval decisions using a mix of  
 **supervised machine learning** and **offline reinforcement learning** on the  
-LendingClub dataset (`accepted_2007_to_2018.csv`).(https://www.kaggle.com/datasets/wordsforthewise/lending-club)  
+LendingClub dataset ([`accepted_2007_to_2018.csv`](https://www.kaggle.com/datasets/wordsforthewise/lending-club)).
 
 The goal is simple:
 
