@@ -34,7 +34,7 @@ and shows why businesses often prefer value-based decision-making.
 loan-policy-optimization/
 ├── data/
 │   └── accepted_2007_to_2018.csv
-├── data/processed/               # created by preprocessing
+├── data/processed/              
 │   ├── train.pkl
 │   ├── val.pkl
 │   ├── test.pkl
@@ -180,8 +180,3 @@ Perfect for Task 4 in your final report.
 - **Dec 9, 2025** → Trained supervised MLP, evaluated AUC & F1  
 - **Dec 10, 2025** → Value-based offline RL policy, comparisons, final report  
 
----
-
----
-
----
