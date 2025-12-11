@@ -170,7 +170,6 @@ This produces:
 - Average reward per approved loan  
 - Average reward per applicant  
 
-Perfect for Task 4 in your final report.
 
 ---
 
